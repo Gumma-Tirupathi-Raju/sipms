@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ current_user['name'] }}</h1>
+<p class="muted">{{ g.student['reg_no'] }} &middot; {{ g.student['department'] }} &middot; Year {{ g.student['year'] }}</p>
+
+<section class="grid cols-4">
+  <a class="stat" href="{{ url_for('main.internships') }}"><strong>{{ counts['internships'] }}</strong><span>Internships</span></a>
+  <a class="stat" href="{{ url_for('main.projects') }}"><strong>{{ counts['projects'] }}</strong><span>Projects</span></a>
+  <a class="stat" href="{{ url_for('main.skills') }}"><strong>{{ counts['skills'] }}</strong><span>Skills</span></a>
+  <a class="stat" href="{{ url_for('main.certificates') }}"><strong>{{ counts['certificates'] }}</strong><span>Certificates</span></a>
+</section>
+
+<section class="card">
+  <h2>Portfolio completeness: {{ completeness }}%</h2>
+  <progress max="100" value="{{ completeness }}">{{ completeness }}%</progress>
+  <p class="muted">Add a phone number, bio, GitHub and LinkedIn links, and at least one internship, project, skill and certificate to reach 100%.</p>
+  <a class="btn btn-ghost" href="{{ url_for('main.portfolio', student_id=g.student['id']) }}">View my public portfolio</a>
+</section>
+
+<section class="card">
+  <h2>Recent internships</h2>
+  {% if recent %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Company</th><th>Role</th><th>Period</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for r in recent %}
+      <tr><td>{{ r['company'] }}</td><td>{{ r['role'] }}</td>
+          <td>{{ r['start_date'] }} to {{ r['end_date'] }}</td>
+          <td><span class="badge badge-{{ r['status']|lower }}">{{ r['status'] }}</span></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <p class="muted">No internships recorded yet. <a href="{{ url_for('main.internships') }}">Add your first internship</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

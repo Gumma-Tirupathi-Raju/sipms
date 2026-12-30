@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Coordinator dashboard{% endblock %}
+{% block content %}
+<h1>Coordinator dashboard</h1>
+
+<section class="grid cols-4">
+  <div class="stat"><strong>{{ stats['students'] }}</strong><span>Students</span></div>
+  <div class="stat"><strong>{{ stats['internships'] }}</strong><span>Internships</span></div>
+  <div class="stat"><strong>{{ stats['ongoing'] }}</strong><span>Ongoing</span></div>
+  <div class="stat"><strong>{{ stats['without_internship'] }}</strong><span>Without internship</span></div>
+</section>
+
+<section class="grid cols-2">
+  <article class="card">
+    <h2>Internships by domain</h2>
+    <canvas id="domainChart" class="chart" width="520" height="200" role="img" aria-label="Bar chart of internships by domain" data-chart-source="by_domain"></canvas>
+  </article>
+  <article class="card">
+    <h2>Students by department</h2>
+    <canvas id="deptChart" class="chart" width="520" height="200" role="img" aria-label="Bar chart of students by department" data-chart-source="by_department"></canvas>
+  </article>
+</section>
+
+<section class="card">
+  <h2>Students</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Reg. no</th><th>Name</th><th>Department</th><th>Internships</th><th>Projects</th><th></th></tr></thead>
+    <tbody>
+    {% for r in latest %}
+      <tr><td>{{ r['reg_no'] }}</td><td>{{ r['name'] }}</td><td>{{ r['department'] }}</td>
+          <td>{{ r['internships'] }}</td><td>{{ r['projects'] }}</td>
+          <td><a class="btn btn-small btn-ghost" href="{{ url_for('main.admin_student_detail', student_id=r['id']) }}">View</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p><a href="{{ url_for('main.admin_students') }}">See all students &rarr;</a></p>
+</section>
+{% endblock %}

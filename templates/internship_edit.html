@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Edit internship{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Edit internship</h1>
+  <form method="post" action="{{ url_for('main.internship_edit', row_id=row_id) }}" data-validate novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% include "_internship_fields.html" %}
+    <button class="btn" type="submit">Update</button>
+    <a class="btn btn-ghost" href="{{ url_for('main.internships') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Keep every internship and project in one portfolio</h1>
+  <p>SIPMS lets students record internships, projects, skills and certificates, share a clean public portfolio, and lets coordinators see participation across the department.</p>
+  <div class="hero-actions">
+    <a class="btn" href="{{ url_for('main.register') }}">Create student account</a>
+    <a class="btn btn-ghost" href="{{ url_for('main.login') }}">Log in</a>
+  </div>
+</section>
+
+<section class="grid cols-3">
+  <article class="card">
+    <h3>For students</h3>
+    <p>Add internships with dates, mode and credits, link projects to them, list skills with levels and keep certificate records together.</p>
+  </article>
+  <article class="card">
+    <h3>Shareable portfolio</h3>
+    <p>Every student gets a read-only portfolio page. Contact details stay private; only academic and professional information is shown.</p>
+  </article>
+  <article class="card">
+    <h3>For coordinators</h3>
+    <p>A dashboard with live statistics, searchable student list and CSV export helps track who still needs an internship.</p>
+  </article>
+</section>
+
+<section class="stack">
+  <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span>
+  <span class="chip">Python Flask</span><span class="chip">SQLite</span>
+</section>
+{% endblock %}

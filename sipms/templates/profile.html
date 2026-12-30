@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import text, area, select %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>My profile</h1>
+  <p class="muted">Register number: {{ g.student['reg_no'] }} (cannot be changed). Phone and e-mail are never shown on the public portfolio.</p>
+  <form method="post" action="{{ url_for('main.profile') }}" data-validate novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="name">Full name <span class="req">*</span></label>
+      <input id="name" name="name" required minlength="2" maxlength="80" value="{{ (form['name'] if form['name'] is defined else current_user['name']) }}">
+      <span class="field-error" data-error-for="name"></span>
+    </div>
+    <div class="row">
+      {{ select('department', 'Department', departments, form) }}
+      {{ select('year', 'Year', [1, 2, 3, 4], form) }}
+    </div>
+    {{ text('phone', 'Phone', form, type='tel', required=False, extra='maxlength="15"') }}
+    {{ area('bio', 'Short bio', form, rows=4, maxlength=500) }}
+    {{ text('github_url', 'GitHub link', form, type='url', required=False, extra='maxlength="300"') }}
+    {{ text('linkedin_url', 'LinkedIn link', form, type='url', required=False, extra='maxlength="300"') }}
+    <button class="btn" type="submit">Save profile</button>
+  </form>
+</section>
+{% endblock %}

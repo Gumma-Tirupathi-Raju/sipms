@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import text %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Log in</h1>
+  <form method="post" action="{{ url_for('main.login') }}" data-validate novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {{ text('email', 'E-mail', {}, type='email', extra='autocomplete="username"') }}
+    {{ text('password', 'Password', {}, type='password', extra='autocomplete="current-password"') }}
+    <button class="btn" type="submit">Log in</button>
+  </form>
+  <p class="muted">New student? <a href="{{ url_for('main.register') }}">Create an account</a>.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<h1>Students</h1>
+<section class="card">
+  <form method="get" action="{{ url_for('main.admin_students') }}" class="row" id="student-filter">
+    <div class="field">
+      <label for="search">Search name, register number or e-mail</label>
+      <input id="search" name="q" type="search" value="{{ q }}" maxlength="60" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="department">Department</label>
+      <select id="department" name="department">
+        <option value="">All departments</option>
+        {% for d in departments %}<option value="{{ d }}" {% if d == dept %}selected{% endif %}>{{ d }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field align-end"><button class="btn" type="submit">Filter</button></div>
+  </form>
+  <p class="muted" id="result-count">{{ rows|length }} student(s)</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Reg. no</th><th>Name</th><th>E-mail</th><th>Department</th><th>Year</th><th>Internships</th><th>Projects</th><th>Skills</th><th></th></tr></thead>
+    <tbody id="students-body" data-detail-url="{{ url_for('main.admin_students') }}">
+    {% for r in rows %}
+      <tr><td>{{ r['reg_no'] }}</td><td>{{ r['name'] }}</td><td>{{ r['email'] }}</td>
+          <td>{{ r['department'] }}</td><td>{{ r['year'] }}</td>
+          <td>{{ r['internships'] }}</td><td>{{ r['projects'] }}</td><td>{{ r['skills'] }}</td>
+          <td><a class="btn btn-small btn-ghost" href="{{ url_for('main.admin_student_detail', student_id=r['id']) }}">View</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endblock %}

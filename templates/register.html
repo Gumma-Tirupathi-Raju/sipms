@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import text, select %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Create student account</h1>
+  <form method="post" action="{{ url_for('main.register') }}" data-validate novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {{ text('name', 'Full name', form, extra='minlength="2" maxlength="80"') }}
+    {{ text('email', 'E-mail', form, type='email', extra='maxlength="120" autocomplete="username"') }}
+    {{ text('reg_no', 'Register number', form, extra='pattern="[A-Za-z0-9\\-]{4,20}" maxlength="20"', hint='4-20 letters or digits') }}
+    <div class="row">
+      {{ select('department', 'Department', departments, form) }}
+      {{ select('year', 'Year', [1, 2, 3, 4], form) }}
+    </div>
+    {{ text('password', 'Password', form, type='password', extra='minlength="8" autocomplete="new-password"', hint='At least 8 characters with letters and digits') }}
+    <meter id="strength" min="0" max="4" value="0" aria-label="Password strength" hidden></meter>
+    {{ text('confirm', 'Confirm password', {}, type='password', extra='autocomplete="new-password"') }}
+    <button class="btn" type="submit">Register</button>
+  </form>
+  <p class="muted">Already registered? <a href="{{ url_for('main.login') }}">Log in</a>.</p>
+</section>
+{% endblock %}

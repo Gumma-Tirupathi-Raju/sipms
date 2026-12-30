@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/sipms
+plugins: platformdirs-4.13.3, anyio-4.15.1
+collecting ... collected 18 items
+
+tests/test_app.py::SipmsTestCase::test_admin_pages_forbidden_for_students_and_guests PASSED [  5%]
+tests/test_app.py::SipmsTestCase::test_admin_stats_and_search_api PASSED [ 11%]
+tests/test_app.py::SipmsTestCase::test_csv_export_neutralises_formulas PASSED [ 16%]
+tests/test_app.py::SipmsTestCase::test_duplicate_email_and_reg_no_rejected PASSED [ 22%]
+tests/test_app.py::SipmsTestCase::test_duplicate_skill_rejected PASSED   [ 27%]
+tests/test_app.py::SipmsTestCase::test_future_certificate_date_rejected PASSED [ 33%]
+tests/test_app.py::SipmsTestCase::test_internship_dates_and_fields_validated PASSED [ 38%]
+tests/test_app.py::SipmsTestCase::test_password_is_stored_hashed PASSED  [ 44%]
+tests/test_app.py::SipmsTestCase::test_post_without_csrf_token_is_rejected PASSED [ 50%]
+tests/test_app.py::SipmsTestCase::test_project_link_must_use_http_and_own_internship PASSED [ 55%]
+tests/test_app.py::SipmsTestCase::test_public_portfolio_hides_contact_details PASSED [ 61%]
+tests/test_app.py::SipmsTestCase::test_register_and_login_success PASSED [ 66%]
+tests/test_app.py::SipmsTestCase::test_register_rejects_bad_input PASSED [ 72%]
+tests/test_app.py::SipmsTestCase::test_search_treats_sql_characters_as_plain_text PASSED [ 77%]
+tests/test_app.py::SipmsTestCase::test_student_can_add_edit_delete_internship PASSED [ 83%]
+tests/test_app.py::SipmsTestCase::test_student_cannot_touch_another_students_records PASSED [ 88%]
+tests/test_app.py::SipmsTestCase::test_unknown_page_returns_404 PASSED   [ 94%]
+tests/test_app.py::SipmsTestCase::test_wrong_password_rejected PASSED    [100%]
+
+============================== 18 passed in 4.53s ==============================

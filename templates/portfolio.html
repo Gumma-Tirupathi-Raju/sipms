@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ st['name'] }}{% endblock %}
+{% block content %}
+{% if admin_view %}<p><a href="{{ url_for('main.admin_students') }}">&larr; Back to students</a></p>{% endif %}
+
+<section class="card profile-head">
+  <div class="avatar" aria-hidden="true">{{ st['name'][:1] }}</div>
+  <div>
+    <h1>{{ st['name'] }}</h1>
+    <p class="muted">{{ st['reg_no'] }} &middot; {{ st['department'] }} &middot; Year {{ st['year'] }}</p>
+    {% if st['bio'] %}<p>{{ st['bio'] }}</p>{% endif %}
+    <p class="links">
+      {% if st['github_url'] %}<a href="{{ st['github_url'] }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+      {% if st['linkedin_url'] %}<a href="{{ st['linkedin_url'] }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}
+    </p>
+    {% if admin_view %}
+      <p class="muted">Coordinator view: {{ st['email'] }}{% if st['phone'] %} &middot; {{ st['phone'] }}{% endif %}</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>Skills</h2>
+  {% for s in skills %}<span class="chip chip-{{ s['level']|lower }}">{{ s['name'] }} &middot; {{ s['level'] }}</span>{% else %}<p class="muted">No skills listed.</p>{% endfor %}
+</section>
+
+<section class="card">
+  <h2>Internships</h2>
+  {% for i in internships %}
+    <div class="timeline-item">
+      <h3>{{ i['role'] }} <span class="muted">at {{ i['company'] }}</span></h3>
+      <p class="muted">{{ i['domain'] }} &middot; {{ i['mode'] }} &middot; {{ i['start_date'] }} to {{ i['end_date'] }} &middot;
+        <span class="badge badge-{{ i['status']|lower }}">{{ i['status'] }}</span></p>
+      {% if i['description'] %}<p>{{ i['description'] }}</p>{% endif %}
+    </div>
+  {% else %}<p class="muted">No internships listed.</p>{% endfor %}
+</section>
+
+<section class="card">
+  <h2>Projects</h2>
+  <div class="grid cols-2">
+  {% for p in projects %}
+    <article class="subcard">
+      <h3>{{ p['title'] }}</h3>
+      <p>{{ p['description'] }}</p>
+      {% if p['tech_stack'] %}<p class="muted">{{ p['tech_stack'] }}</p>{% endif %}
+      {% if p['repo_url'] %}<a href="{{ p['repo_url'] }}" target="_blank" rel="noopener noreferrer">Repository</a>{% endif %}
+    </article>
+  {% else %}<p class="muted">No projects listed.</p>{% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>Certificates</h2>
+  {% for c in certificates %}
+    <p><strong>{{ c['title'] }}</strong> <span class="muted">&middot; {{ c['issuer'] }} &middot; {{ c['issue_date'] }}{% if c['credential_id'] %} &middot; ID {{ c['credential_id'] }}{% endif %}</span></p>
+  {% else %}<p class="muted">No certificates listed.</p>{% endfor %}
+</section>
+{% endblock %}

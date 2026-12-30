@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import text, delete_button with context %}
+{% block title %}Certificates{% endblock %}
+{% block content %}
+<h1>My certificates</h1>
+<p class="muted">This page stores certificate <em>details</em> (title, issuer, date, credential ID). It does not store certificate files.</p>
+<section class="card">
+  <h2>Add certificate record</h2>
+  <form method="post" action="{{ url_for('main.certificate_add') }}" data-validate novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {{ text('title', 'Certificate title', form, extra='minlength="3" maxlength="120"') }}
+    <div class="row">
+      {{ text('issuer', 'Issued by', form, extra='minlength="2" maxlength="100"') }}
+      {{ text('issue_date', 'Issue date', form, type='date') }}
+      {{ text('credential_id', 'Credential ID', form, required=False, extra='maxlength="60"') }}
+    </div>
+    <button class="btn" type="submit">Save record</button>
+  </form>
+</section>
+<section class="card">
+  <h2>Records ({{ rows|length }})</h2>
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Title</th><th>Issuer</th><th>Date</th><th>Credential ID</th><th></th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r['title'] }}</td><td>{{ r['issuer'] }}</td><td>{{ r['issue_date'] }}</td>
+          <td>{{ r['credential_id'] or '-' }}</td>
+          <td class="actions">{{ delete_button(url_for('main.certificate_delete', row_id=r['id']), 'record') }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="muted">No certificate records yet.</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import delete_button with context %}
+{% block title %}Internships{% endblock %}
+{% block content %}
+<h1>My internships</h1>
+
+<section class="card">
+  <h2>Add internship</h2>
+  <form method="post" action="{{ url_for('main.internship_add') }}" data-validate novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% include "_internship_fields.html" %}
+    <button class="btn" type="submit">Save internship</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Recorded internships ({{ rows|length }})</h2>
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Company</th><th>Role</th><th>Domain</th><th>Mode</th><th>Period</th><th>Credits</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r['company'] }}</td><td>{{ r['role'] }}</td><td>{{ r['domain'] }}</td>
+        <td>{{ r['mode'] }}</td><td>{{ r['start_date'] }} to {{ r['end_date'] }}</td>
+        <td>{{ r['credits'] }}</td>
+        <td><span class="badge badge-{{ r['status']|lower }}">{{ r['status'] }}</span></td>
+        <td class="actions">
+          <a class="btn btn-small btn-ghost" href="{{ url_for('main.internship_edit', row_id=r['id']) }}">Edit</a>
+          {{ delete_button(url_for('main.internship_delete', row_id=r['id']), 'internship') }}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="muted">Nothing here yet.</p>{% endif %}
+</section>
+{% endblock %}

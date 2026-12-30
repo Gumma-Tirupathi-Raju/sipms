@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Edit project{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Edit project</h1>
+  <form method="post" action="{{ url_for('main.project_edit', row_id=row_id) }}" data-validate novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% include "_project_fields.html" %}
+    <button class="btn" type="submit">Update</button>
+    <a class="btn btn-ghost" href="{{ url_for('main.projects') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

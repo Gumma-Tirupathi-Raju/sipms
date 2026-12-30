@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import text, select, delete_button with context %}
+{% block title %}Skills{% endblock %}
+{% block content %}
+<h1>My skills</h1>
+<section class="card">
+  <h2>Add skill</h2>
+  <form method="post" action="{{ url_for('main.skill_add') }}" data-validate novalidate class="row">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {{ text('name', 'Skill', form, extra='maxlength="40"') }}
+    {{ select('level', 'Level', levels, form) }}
+    <div class="field align-end"><button class="btn" type="submit">Add</button></div>
+  </form>
+</section>
+<section class="card">
+  <h2>Skill list ({{ rows|length }})</h2>
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Skill</th><th>Level</th><th></th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r['name'] }}</td>
+          <td><span class="badge badge-{{ r['level']|lower }}">{{ r['level'] }}</span></td>
+          <td class="actions">{{ delete_button(url_for('main.skill_delete', row_id=r['id']), 'skill') }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="muted">No skills added yet.</p>{% endif %}
+</section>
+{% endblock %}

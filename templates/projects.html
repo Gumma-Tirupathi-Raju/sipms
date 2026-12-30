@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import delete_button with context %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<h1>My projects</h1>
+
+<section class="card">
+  <h2>Add project</h2>
+  <form method="post" action="{{ url_for('main.project_add') }}" data-validate novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% include "_project_fields.html" %}
+    <button class="btn" type="submit">Save project</button>
+  </form>
+</section>
+
+<section class="grid cols-2">
+  {% for r in rows %}
+  <article class="card">
+    <h3>{{ r['title'] }}</h3>
+    {% if r['company'] %}<p class="muted">Internship: {{ r['company'] }}</p>{% endif %}
+    <p>{{ r['description'] }}</p>
+    {% if r['tech_stack'] %}<p><span class="muted">Stack:</span> {{ r['tech_stack'] }}</p>{% endif %}
+    {% if r['repo_url'] %}<p><a href="{{ r['repo_url'] }}" target="_blank" rel="noopener noreferrer">Repository</a></p>{% endif %}
+    <div class="actions">
+      <a class="btn btn-small btn-ghost" href="{{ url_for('main.project_edit', row_id=r['id']) }}">Edit</a>
+      {{ delete_button(url_for('main.project_delete', row_id=r['id']), 'project') }}
+    </div>
+  </article>
+  {% else %}
+  <p class="muted">No projects yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}

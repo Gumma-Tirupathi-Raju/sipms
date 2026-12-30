@@ -1,0 +1,14 @@
+{% from "_macros.html" import text, area %}
+{{ text('title', 'Project title', form, extra='minlength="3" maxlength="100"') }}
+{{ area('description', 'Description', form, rows=3, maxlength=1000) }}
+{{ text('tech_stack', 'Technology stack', form, required=False, extra='maxlength="150"', hint='e.g. HTML, CSS, JavaScript, Flask, SQLite') }}
+{{ text('repo_url', 'Repository link', form, type='url', required=False, extra='maxlength="300"', hint='Must start with http:// or https://') }}
+<div class="field">
+  <label for="internship_id">Linked internship</label>
+  <select id="internship_id" name="internship_id">
+    <option value="">None</option>
+    {% for i in internships %}
+      <option value="{{ i['id'] }}" {% if (form['internship_id'] | default('', true)) | string == i['id'] | string %}selected{% endif %}>{{ i['company'] }} - {{ i['role'] }}</option>
+    {% endfor %}
+  </select>
+</div>

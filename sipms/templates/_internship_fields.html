@@ -1,0 +1,16 @@
+{% from "_macros.html" import text, area, select %}
+{{ text('company', 'Company / organisation', form, extra='minlength="2" maxlength="100"') }}
+<div class="row">
+  {{ text('role', 'Role', form, extra='minlength="2" maxlength="100"') }}
+  {{ text('domain', 'Domain', form, extra='minlength="2" maxlength="100"', hint='e.g. Full Stack Development') }}
+</div>
+<div class="row">
+  {{ select('mode', 'Mode', modes, form) }}
+  {{ select('status', 'Status', statuses, form) }}
+</div>
+<div class="row">
+  {{ text('start_date', 'Start date', form, type='date') }}
+  {{ text('end_date', 'End date', form, type='date') }}
+  {{ text('credits', 'Credits', form, type='number', required=False, extra='min="0" max="20"') }}
+</div>
+{{ area('description', 'Description', form, rows=3, maxlength=1000) }}
